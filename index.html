@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aurora Joias – Elegância que conta histórias</title>
+  <meta name="description" content="Loja real de joias finas. Site responsivo em HTML + CSS puro." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0c0c0c;
+      --panel:#121212;
+      --muted:#8a8a8a;
+      --text:#f5f5f5;
+      --gold:#d4af37;
+      --gold-2:#f1d98a;
+      --accent:#fff6d6;
+      --radius:18px;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial,sans-serif;
+      background: radial-gradient(1200px 600px at 80% -10%, rgba(212,175,55,.08), transparent 60%),
+                  radial-gradient(900px 500px at -20% 10%, rgba(255,246,214,.06), transparent 60%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.65;
+    }
+
+    .container{width:min(1120px, 92vw); margin-inline:auto}
+    .grid{display:grid; gap:24px}
+    .btn{
+      display:inline-block; padding:12px 18px; border-radius:999px; text-decoration:none; font-weight:600;
+      border:1px solid rgba(212,175,55,.6);
+      background: linear-gradient(180deg, rgba(241,217,138,.18), rgba(212,175,55,.14));
+      color:var(--text); box-shadow:0 6px 18px rgba(212,175,55,.1);
+      transition: transform .15s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .btn:hover{ transform: translateY(-1px); box-shadow:0 12px 22px rgba(212,175,55,.18) }
+    .btn--ghost{ background:transparent; border-color:rgba(245,245,245,.25)}
+
+    header{
+      position:sticky; top:0; z-index:50; backdrop-filter:saturate(140%) blur(6px);
+      background: linear-gradient(180deg, rgba(12,12,12,.85), rgba(12,12,12,.35));
+      border-bottom:1px solid rgba(255,255,255,.06);
+    }
+    .nav{display:flex; align-items:center; justify-content:space-between; padding:14px 0}
+    .brand{display:flex; align-items:center; gap:10px; font-family:"Playfair Display",serif}
+    .brand .logo{
+      width:34px; height:34px; border-radius:50%; display:grid; place-items:center;
+      background: radial-gradient(circle at 30% 30%, var(--gold-2), var(--gold) 60%, #7c5f12 100%);
+      box-shadow: inset 0 0 16px rgba(0,0,0,.35), 0 6px 14px rgba(0,0,0,.25);
+      color:#1a1200; font-weight:900; letter-spacing:.5px
+    }
+    .nav a{color:var(--text); text-decoration:none; opacity:.9}
+    .nav .links{display:flex; gap:22px; align-items:center}
+
+    #menu-toggle{display:none}
+    .hamb{display:none; cursor:pointer; padding:8px; border-radius:10px; border:1px solid rgba(255,255,255,.08)}
+    .hamb span{display:block; width:22px; height:2px; background:var(--text); margin:5px 0}
+    @media (max-width: 800px){
+      .nav .links{display:none}
+      .hamb{display:block}
+      #menu-toggle:checked ~ .nav .links{display:flex; position:absolute; left:4%; right:4%; top:62px; flex-direction:column; gap:10px; padding:16px; background:#0f0f0f; border:1px solid rgba(255,255,255,.08); border-radius:14px}
+    }
+
+    .hero{position:relative; overflow:hidden}
+    .hero .wrap{display:grid; grid-template-columns: 1.1fr .9fr; gap:40px; align-items:center; padding:64px 0}
+    .kicker{font-size:.9rem; letter-spacing:.18em; color:var(--gold-2); text-transform:uppercase}
+    h1{font-family:"Playfair Display",serif; font-size:clamp(2rem, 4.4vw, 3.5rem); line-height:1.1; margin:.35em 0}
+    .lead{font-size:1.05rem; color:var(--muted)}
+
+    .hero-card{
+      border:1px solid rgba(255,255,255,.08); border-radius:var(--radius); padding:18px; background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01));
+      box-shadow:var(--shadow);
+    }
+    .stage{height:420px; border-radius:calc(var(--radius) + 8px); overflow:hidden; position:relative; background:radial-gradient(circle at 50% 0%, rgba(241,217,138,.25), transparent 48%), linear-gradient(180deg, #1b1b1b, #0f0f0f)}
+    .stage .gem{position:absolute; inset:auto; width:160px; aspect-ratio:1; border-radius:50%; filter:drop-shadow(0 22px 26px rgba(0,0,0,.45));}
+    .gem.one{left:10%; top:24%; background:radial-gradient(circle at 30% 30%, #fff, #cde6ff 40%, #7db6f0 70%, #2a4b86)}
+    .gem.two{right:8%; top:14%; width:220px; background:radial-gradient(circle at 30% 30%, #fff, #ffe4f1 40%, #f3a3c9 70%, #903b5d)}
+    .gem.three{left:34%; bottom:6%; width:200px; background:radial-gradient(circle at 30% 30%, #fff, #e9ffd8 40%, #b2f49a 70%, #2c6d3a)}
+    .hero-badges{display:flex; gap:12px; flex-wrap:wrap; margin-top:18px}
+    .badge{font-size:.85rem; padding:6px 10px; border-radius:999px; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.03)}
+
+    @media (max-width: 980px){
+      .hero .wrap{grid-template-columns: 1fr; padding:40px 0}
+      .stage{height:360px}
+    }
+
+    section{padding:64px 0}
+    .section-head{display:flex; align-items:end; justify-content:space-between; gap:16px; margin-bottom:22px}
+    .section-head h2{font-family:"Playfair Display",serif; font-size:clamp(1.6rem, 3.6vw, 2.4rem); margin:0}
+    .sub{color:var(--muted)}
+
+    .cards{display:grid; grid-template-columns: repeat(3, 1fr); gap:22px}
+    .card{
+      border:1px solid rgba(255,255,255,.08); border-radius:20px; overflow:hidden; background:linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.01));
+      transition:transform .18s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+    .card:hover{ transform: translateY(-4px); box-shadow:0 16px 30px rgba(0,0,0,.35); border-color:rgba(212,175,55,.35)}
+    .media{aspect-ratio: 4/3; background:linear-gradient(135deg, rgba(212,175,55,.25), rgba(255,246,214,.18)), linear-gradient(180deg, #2a2a2a, #121212); display:grid; place-items:center}
+    .media svg{opacity:.9}
+    .card .body{padding:16px}
+    .card h3{margin:2px 0 8px; font-size:1.1rem}
+    .price{color:var(--gold-2); font-weight:600}
+
+    @media (max-width: 900px){
+      .cards{grid-template-columns: 1fr 1fr}
+    }
+    @media (max-width: 600px){
+      .cards{grid-template-columns: 1fr}
+    }
+
+    .banner{position:relative; overflow:hidden; border:1px solid rgba(255,255,255,.08); border-radius:22px; padding:28px; background: radial-gradient(800px 300px at 10% -10%, rgba(212,175,55,.18), transparent 40%), linear-gradient(180deg, #161616, #0f0f0f)}
+    .banner h3{font-family:"Playfair Display",serif; font-size:clamp(1.2rem, 3.2vw, 1.8rem); margin:0 0 8px}
+    .banner p{margin:0 0 12px}
+
+    .testimonials{grid-template-columns: repeat(3, 1fr)}
+    .quote{border:1px solid rgba(255,255,255,.08); border-radius:18px; padding:18px; background:rgba(255,255,255,.02)}
+    .quote strong{color:var(--gold-2)}
+    @media (max-width: 900px){.testimonials{grid-template-columns:1fr}}
+
+    .about{display:grid; grid-template-columns: .9fr 1.1fr; gap:26px}
+    .about .panel{border:1px solid rgba(255,255,255,.08); border-radius:18px; padding:18px; background:rgba(255,255,255,.02)}
+    @media (max-width: 980px){.about{grid-template-columns:1fr}}
+
+    form{display:grid; gap:12px}
+    input, textarea, select{
+      background:#0f0f0f; color:var(--text); border:1px solid rgba(255,255,255,.12); border-radius:12px; padding:12px 14px; font:inherit; outline:none;
+    }
+    input:focus, textarea:focus, select:focus{ border-color:rgba(212,175,55,.6)}
+    .row2{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+    @media (max-width:600px){.row2{grid-template-columns:1fr}}
+
+    footer{border-top:1px solid rgba(255,255,255,.08); margin-top:56px; padding:28px 0; color:#cfcfcf}
+    .foot{display:grid; grid-template-columns: 1.2fr .8fr .8fr; gap:18px}
+    .foot a{color:#cfcfcf; text-decoration:none}
+    .foot ul{list-style:none; padding:0; margin:0; display:grid; gap:8px}
+    .copyright{margin-top:18px; font-size:.9rem; color:#aaaaaa}
+
+    .sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); border:0}
+  </style>
+</head>
+<body>
+
+  <input type="checkbox" id="menu-toggle" aria-hidden="true">
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="Aurora Joias – Início">
+        <span class="logo" aria-hidden="true">A</span>
+        <strong style="letter-spacing:.5px">Aurora Joias</strong>
+      </a>
+      <label class="hamb" for="menu-toggle" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </label>
+      <nav class="links" aria-label="Navegação principal">
+        <a href="#colecoes">Coleções</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#depoimentos">Depoimentos</a>
+        <a href="#contato">Contato</a>
+        <a class="btn" href="#colecoes">Comprar agora</a>
+      </nav>
+    </div>
+  </header>
+
+  <section id="home" class="hero">
+    <div class="container wrap">
+      <div>
+        <p class="kicker">Nova coleção • 2025</p>
+        <h1>Elegância que <span style="color:var(--gold-2)">ilumina</span> cada momento.</h1>
+        <p class="lead">Peças desenhadas no Brasil com metais nobres e pedras selecionadas. Acabamento artesanal, garantia vitalícia e envio para todo o país.</p>
+        <div class="hero-badges">
+          <span class="badge">Garantia vitalícia</span>
+        </div>
+        <div style="margin-top:18px; display:flex; gap:12px; flex-wrap:wrap">
+          <a class="btn" href="#colecoes">Ver coleções</a>
+          <a class="btn btn--ghost" href="#sobre">Conheça a marca</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="stage" aria-hidden="true">
+          <div class="gem one" title="Safira"></div>
+          <div class="gem two" title="Rubi"></div>
+          <div class="gem three" title="Esmeralda"></div>
+        </div>
+        <p class="sub" style="margin:10px 6px 0"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="colecoes">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Coleções em destaque</h2>
+          <p class="sub">Seleção de joias com design atemporal e detalhes em ouro 18k.</p>
+        </div>
+        <a class="btn" href="#contato" aria-label="Solicitar catálogo">Solicitar catálogo</a>
+      </div>
+
+      <div class="cards">
+        <article class="card" aria-labelledby="c1-title">
+          <div class="media">
+            <svg width="88" height="88" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 7c-4.418 0-8 3.134-8 7s3.582 7 8 7 8-3.134 8-7-3.582-7-8-7Zm0 2c3.314 0 6 2.239 6 5s-2.686 5-6 5-6-2.239-6-5 2.686-5 6-5Z" fill="currentColor"/>
+              <path d="M13.5 5h-3l1.2-3h.6l1.2 3Z" fill="currentColor"/>
+            </svg>
+          </div>
+          <div class="body">
+            <h3 id="c1-title">Aurum</h3>
+            <p class="sub">Alianças em ouro 18k com lapidação de alto brilho.</p>
+            <p class="price">a partir de R$ 899</p>
+          </div>
+        </article>
+
+        <article class="card" aria-labelledby="c2-title">
+          <div class="media">
+            <svg width="88" height="88" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 4C8 4 4 7 4 11s3 9 8 9 8-5 8-9-4-7-8-7Zm0 2c3 0 6 2.5 6 5s-3 7-6 7-6-4.5-6-7 3-5 6-5Z" fill="currentColor"/>
+              <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+            </svg>
+          </div>
+          <div class="body">
+            <h3 id="c2-title">Luna</h3>
+            <p class="sub">Colares minimalistas com pingentes de pérola.</p>
+            <p class="price">a partir de R$ 379</p>
+          </div>
+        </article>
+
+        <article class="card" aria-labelledby="c3-title">
+          <div class="media">
+            <svg width="88" height="88" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 2a2 2 0 0 0-2 2v3a4 4 0 1 0 4 0V4a2 2 0 0 0-2-2Z" fill="currentColor"/>
+              <circle cx="12" cy="18" r="3.2" fill="currentColor"/>
+            </svg>
+          </div>
+          <div class="body">
+            <h3 id="c3-title">Noir</h3>
+            <p class="sub">Brincos em ônix e ouro negro com design escultural.</p>
+            <p class="price">a partir de R$ 299</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+
+
+  <section id="sobre">
+    <div class="container">
+      <div class="section-head">
+        <h2>Sobre a Aurora Joias</h2>
+        <p class="sub">Criada em 2025, unimos tradição artesanal e tecnologia.</p>
+      </div>
+      <div class="about">
+        <div class="panel">
+          <h3>Materiais</h3>
+          <p>Trabalhamos com ouro 18k, prata 925 e pedras naturais selecionadas. Nossas peças são hipoalergênicas e passam por um rigoroso controle de qualidade.</p>
+          <h3>Processo</h3>
+          <p>Da modelagem 3D ao polimento manual, cada detalhe é pensado para conforto e durabilidade.</p>
+        </div>
+        <div class="panel">
+          <h3>Missão</h3>
+          <p>Contar histórias através de joias. Criamos peças que celebram marcos da vida com elegância atemporal.</p>
+          <h3>Garantia</h3>
+          <p>Oferecemos garantia vitalícia contra defeitos de fabricação e suporte dedicado pós-compra.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contato">
+    <div class="container">
+      <div class="section-head">
+        <h2>Fale com a gente</h2>
+        <p class="sub">Tire dúvidas, peça orçamento ou personalize sua peça.</p>
+      </div>
+      <form onsubmit="event.preventDefault(); alert('Mensagem enviada! Entraremos em contato.'); this.reset();">
+        <div class="row2">
+          <label>
+            <span class="sr-only">Nome</span>
+            <input type="text" name="nome" placeholder="Seu nome" required>
+          </label>
+          <label>
+            <span class="sr-only">Email</span>
+            <input type="email" name="email" placeholder="Seu e-mail" required>
+          </label>
+        </div>
+        <div class="row2">
+          <label>
+            <span class="sr-only">Telefone</span>
+            <input type="tel" name="tel" placeholder="WhatsApp (opcional)">
+          </label>
+          <label>
+            <span class="sr-only">Assunto</span>
+            <select name="assunto" required>
+              <option value="" disabled selected>Escolha um assunto</option>
+              <option>Orçamento</option>
+              <option>Personalização</option>
+              <option>Suporte</option>
+            </select>
+          </label>
+        </div>
+        <label>
+          <span class="sr-only">Mensagem</span>
+          <textarea name="msg" rows="5" placeholder="Como podemos ajudar?" required></textarea>
+        </label>
+        <button class="btn" type="submit">Enviar</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container foot">
+      <div>
+        <h3 style="font-family:'Playfair Display',serif; margin:0 0 8px">Aurora Joias</h3>
+        <p class="sub">Elegância que ilumina cada momento.</p>
+      </div>
+      <div>
+        <h4>Institucional</h4>
+        <ul>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#depoimentos">Depoimentos</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Ajuda</h4>
+        <ul>
+          <li><a href="#contato">Trocas e devoluções</a></li>
+          <li><a href="#contato">Garantia</a></li>
+          <li><a href="#contato">Envio</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container copyright">© <span id="year"></span> Aurora Joias. Todos os direitos reservados.</div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
